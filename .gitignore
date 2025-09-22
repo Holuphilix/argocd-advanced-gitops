@@ -1,0 +1,21 @@
+# Node modules
+node_modules/
+
+# Python cache
+__pycache__/
+
+# Kubernetes temporary files
+*.log
+*.tmp
+*.bak
+
+# Docker images
+*.tar
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
