@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: custom-health
+  namespace: argocd
+spec:
+  description: "Custom health checks for microservices"
+  sourceRepos:
+    - '*'
+  destinations:
+    - namespace: dev
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+status:
+  health:
+    lua: |
+      hs = {}
+      if obj.status ~= nil then
+        if obj.status.availableReplicas == obj.spec.replicas then
+          hs.status = "Healthy"
+          hs.message = "All replicas are available"
+        else
+          hs.status = "Progressing"
+          hs.message = "Waiting for replicas to be available"
+        end
+      else
+        hs.status = "Progressing"
+        hs.message = "Deployment is starting"
+      end
+      return hs

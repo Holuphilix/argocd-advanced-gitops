@@ -1,0 +1,6 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: microservice-1   # change name for each microservice as needed
+spec:
+  replicas: 2

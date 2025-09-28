@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: microservice-2
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: microservice-2
+  template:
+    metadata:
+      labels:
+        app: microservice-2
+    spec:
+      containers:
+        - name: microservice-2
+          image: holuphilix/microservice-2:latest
+          ports:
+            - containerPort: 80

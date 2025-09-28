@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: microservice-1
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-sync-succeeded.slack: "true"
+    notifications.argoproj.io/subscribe.on-sync-failed.slack: "true"
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/Holuphilix/argocd-advanced-gitops.git'
+    targetRevision: HEAD
+    path: manifests/microservices/microservice-1
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-notifications-cm
+  namespace: argocd
+data:
+  subscriptions: |
+    - recipients:
+        - slack:#gitops-alerts
+      triggers:
+        - on-sync-failed
+        - on-sync-succeeded
+        - on-health-degraded

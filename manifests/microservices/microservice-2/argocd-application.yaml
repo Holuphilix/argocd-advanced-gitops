@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: microservice-2
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/Holuphilix/argocd-advanced-gitops.git'
+    targetRevision: HEAD
+    path: manifests/microservices/microservice-2
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

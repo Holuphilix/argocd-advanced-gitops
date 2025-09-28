@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: my-app-cluster2      # <-- changed from cluster1 to cluster2
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/Holuphilix/argocd-advanced-gitops.git'
+    targetRevision: HEAD
+    path: manifests/multi-cluster/cluster-2
+  destination:
+    server: 'https://kubernetes.default.svc'  # or use cluster-2 context name if registered
+    namespace: prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,21 +1,28 @@
-# Node modules
-node_modules/
+# OS-generated files
+.DS_Store
+Thumbs.db
 
-# Python cache
-__pycache__/
+# Editor/IDE configs
+.vscode/
+.idea/
 
-# Kubernetes temporary files
+# Logs and temp files
 *.log
 *.tmp
 *.bak
 
-# Docker images
+# Docker image archives
 *.tar
 
-# OS files
-.DS_Store
-Thumbs.db
+# Kubernetes generated files
+*.out
+*.swp
 
-# IDE files
-.vscode/
-.idea/
+# Ignore build artifacts (if any CI/CD creates them)
+build/
+dist/
+
+# Ignore Terraform state files if infra code is added later
+*.tfstate
+*.tfstate.backup
+.terraform/
