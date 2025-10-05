@@ -1,4 +1,4 @@
-# **Advanced GitOps with ArgoCD: Multi-Cluster Deployments, Microservices, and CI/CD Integration**
+# **Mini Project: Advanced GitOps with ArgoCD: Multi-Cluster Deployments, Microservices, and CI/CD Integration**
 
 ## **Project Overview**
 
